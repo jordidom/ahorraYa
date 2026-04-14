@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AhorraYa - Objetivos de ahorro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-blur blur-1"></div>
+  <div class="background-blur blur-2"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div>
+        <span class="badge">Planificador de ahorro</span>
+        <h1>AhorraYa</h1>
+        <p>
+          Organiza tus metas, controla tu progreso y descubre cuánto necesitas ahorrar
+          para llegar a tiempo.
+        </p>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card form-card">
+        <h2>Nuevo objetivo</h2>
+
+        <form id="goalForm" class="goal-form">
+          <div class="field">
+            <label for="goalName">Nombre del objetivo</label>
+            <input type="text" id="goalName" placeholder="Ej: Viaje a Roma" required />
+          </div>
+
+          <div class="field">
+            <label for="goalAmount">Cantidad objetivo (€)</label>
+            <input type="number" id="goalAmount" min="1" step="0.01" placeholder="Ej: 1500" required />
+          </div>
+
+          <div class="field">
+            <label for="savedAmount">Cantidad ahorrada (€)</label>
+            <input type="number" id="savedAmount" min="0" step="0.01" placeholder="Ej: 300" required />
+          </div>
+
+          <div class="field">
+            <label for="goalDate">Fecha objetivo</label>
+            <input type="date" id="goalDate" required />
+          </div>
+
+          <button type="submit" class="primary-btn">Guardar objetivo</button>
+        </form>
+      </div>
+
+      <div class="card summary-card">
+        <h2>Resumen general</h2>
+
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span>Total objetivos</span>
+            <strong id="totalGoals">0</strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Total objetivo</span>
+            <strong id="totalTarget">0 €</strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Total ahorrado</span>
+            <strong id="totalSaved">0 €</strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Progreso medio</span>
+            <strong id="averageProgress">0%</strong>
+          </div>
+        </div>
+
+        <div class="calendar-box">
+          <div class="calendar-header">
+            <h3>Calendario visual</h3>
+            <div class="calendar-nav">
+              <button id="prevMonth" type="button">‹</button>
+              <span id="calendarTitle"></span>
+              <button id="nextMonth" type="button">›</button>
+            </div>
+          </div>
+
+          <div class="calendar-weekdays">
+            <span>L</span>
+            <span>M</span>
+            <span>X</span>
+            <span>J</span>
+            <span>V</span>
+            <span>S</span>
+            <span>D</span>
+          </div>
+
+          <div id="calendarDays" class="calendar-days"></div>
+
+          <div class="calendar-legend">
+            <span><i class="dot due-soon"></i> Objetivo cercano</span>
+            <span><i class="dot due-today"></i> Fecha límite</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alerts-section">
+      <div class="card">
+        <div class="section-title">
+          <h2>Avisos de progreso</h2>
+        </div>
+        <div id="alertsContainer" class="alerts-container">
+          <p class="empty-state">Aún no hay avisos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="goals-section">
+      <div class="section-title">
+        <h2>Tus objetivos</h2>
+      </div>
+      <div id="goalsContainer" class="goals-grid">
+        <div class="card empty-card">
+          <p>No tienes objetivos guardados todavía.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
